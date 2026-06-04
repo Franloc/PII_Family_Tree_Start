@@ -3,36 +3,30 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
-public class Node
+public class Node<T>
 {
-    private int number;
-
-    private List<Node> children = new List<Node>();
-
-    public int Number {
-        get
-        {
-            return this.number;
-        }
+    private T content;
+    public T Content
+    {
+        get {return this.content;} set {this.content = value;}
     }
+    private List<Node<T>> children = new List<Node<T>>();
 
-    public ReadOnlyCollection<Node> Children {
+    public ReadOnlyCollection<Node<T>> Children {
         get
         {
             return this.children.AsReadOnly();
         }
     }
-
-    public Node(int number)
+    public Node(T content)
     {
-        this.number = number;
+        this.content = content;
     }
-
-    public void AddChildren(Node n)
+    public void AddChildren(Node<T> n)
     {
         this.children.Add(n);
     }
-    public void Accept(IVisitor visitor)
+    public void Accept(IVisitor<T> visitor)
     {
         visitor.Visit(this);
         foreach (var item in this.children)
